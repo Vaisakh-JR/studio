@@ -54,6 +54,9 @@ const generatePoemFromImageFlow = ai.defineFlow(
     name: 'generatePoemFromImageFlow',
     inputSchema: GeneratePoemFromImageInputSchema,
     outputSchema: GeneratePoemFromImageOutputSchema,
+    config: {
+      retries: 3,
+    },
   },
   async input => {
     const {output} = await poemPrompt(input);

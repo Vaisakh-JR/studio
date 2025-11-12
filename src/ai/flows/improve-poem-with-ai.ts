@@ -36,6 +36,9 @@ const improvePoemFlow = ai.defineFlow(
     name: 'improvePoemFlow',
     inputSchema: ImprovePoemInputSchema,
     outputSchema: ImprovePoemOutputSchema,
+    config: {
+      retries: 3,
+    },
   },
   async poem => {
     const {output} = await improvePoemPrompt(poem);
